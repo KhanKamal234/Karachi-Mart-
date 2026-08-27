@@ -1,0 +1,212 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Karachi Grocery Mart</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="utility-bar"><span><i class="fa-solid fa-location-dot"></i> Delivering across Karachi</span><span><i class="fa-solid fa-clock"></i> Open today 8:00 AM - 11:00 PM</span><span><i class="fa-solid fa-phone"></i> 0349-5809136</span></div>
+    <header class="navbar">
+        <a class="logo" href="index.html">
+            <h2>Karachi <span>Mart</span></h2>
+            <small>Your everyday essentials</small>
+        </a>
+        <form class="search-box" id="product-search-form">
+            <select class="area-dropdown">
+                <option value="" disabled selected>Select Area</option>
+                <option value="johar">Gulistan-e-johar</option>
+                <option value="Gulshan">Gulshan-e-iqbal</option>
+                <option value="Malir">Malir</option>
+                <option value="North Nazimabad">North Nazimabad</option>
+            </select>
+            <input id="product-search" type="search" placeholder="Search daily groceries..." autocomplete="off">
+            <button class="search-btn" type="submit">Search</button>
+        </form>
+       <div class="header-actions">
+        <a class="cart-icon" href="cart.html" aria-label="Open shopping cart">
+            <i class="fa-solid fa-basket-shopping"></i>
+            <span class="cart-count">0</span>
+        </a>
+        <button class="login-link" id="profile-trigger" type="button">Login</button>
+       </div>
+    </header>
+    <div class="menu-overlay" id="menu-overlay"></div>
+    <aside class="profile-menu" id="profile-menu" aria-hidden="true">
+        <button class="menu-close" id="menu-close" type="button" aria-label="Close profile menu"><i class="fa-solid fa-xmark"></i></button>
+        <div class="menu-profile"><div class="avatar" id="menu-avatar">KM</div><div><strong id="menu-name">Welcome</strong><span id="menu-email">Sign in to your account</span></div></div>
+        <nav class="menu-links"><a href="index.html"><i class="fa-solid fa-house"></i> Home</a><a href="profile.html"><i class="fa-solid fa-user"></i> My Profile</a><a href="cart.html"><i class="fa-solid fa-basket-shopping"></i> My Cart</a><a href="#categories"><i class="fa-solid fa-layer-group"></i> Categories</a></nav>
+        <button class="menu-logout" id="menu-logout" type="button"><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</button>
+    </aside>
+    <section class="hero">
+        <div class="hero-content">
+            <span class="hero-kicker">Karachi's neighbourhood grocery store</span>
+            <h1>Fresh groceries.<br><em>Delivered simply.</em></h1>
+            <p>From your monthly rashan to tonight's essentials, find trusted brands at honest prices.</p>
+            <div class="hero-actions"><button class="shop-btn">Shop Now <i class="fa-solid fa-arrow-right"></i></button><span><i class="fa-solid fa-shield-heart"></i> Quality checked</span></div>
+        </div>
+        <div class="hero-note"><strong>30-45 min</strong><span>Fast delivery<br>in selected areas</span></div>
+    </section>
+    <section class="location-section">
+        <p class="eyebrow">Choose your area</p><h2>Select your location in Karachi</h2>
+        <div class="area-buttons">
+            <button class="area-btn active">All areas</button>
+            <button class="area-btn">Johar</button>
+            <button class="area-btn">Gulshan</button>
+            <button class="area-btn">Malir</button>
+            <button class="area-btn">North Nazimabad</button>
+        </div>
+    </section>
+    <section class="categories" id="categories">
+        <div class="section-heading"><div><p class="eyebrow">Everything in one place</p><h2 class="section-title">Shop by Category</h2></div><span class="section-hint">Tap a category to browse</span></div>
+        <div class="category-container">
+        <div class="category-card">
+            <i class="fa-solid fa-cow"></i>
+            <h3>Dairy & Eggs</h3>
+        </div>
+        <div class="category-card">
+            <i class="fa-solid fa-bottle-water"></i>
+            <h3>Beverages</h3>
+        </div>
+         <div class="category-card">
+            <i class="fa-solid fa-droplet"></i>
+            <h3>Oil & Ghee</h3>
+        </div>
+        <div class="category-card">
+            <i class="fa-solid fa-bowl-rice"></i>
+            <h3>Pulses & Rice</h3>
+        </div>
+        <div class="category-card">
+            <i class="fa-solid fa-pepper-hot"></i>
+            <h3>Spices & Masala</h3>
+        </div>
+        <div class="category-card"><i class="fa-solid fa-carrot"></i><h3>Fruits & Vegetables</h3></div>
+        <div class="category-card"><i class="fa-solid fa-bread-slice"></i><h3>Bakery</h3></div>
+        <div class="category-card"><i class="fa-solid fa-cookie-bite"></i><h3>Snacks</h3></div>
+        <div class="category-card"><i class="fa-solid fa-pump-soap"></i><h3>Personal Care</h3></div>
+        <div class="category-card"><i class="fa-solid fa-house"></i><h3>Household</h3></div>
+        <div class="category-card"><i class="fa-solid fa-baby"></i><h3>Baby Care</h3></div>
+        </div>
+    </section>
+
+
+            <!-- PRODUCTS -->
+
+
+    <section class="products" id="featured">
+        <div class="section-heading"><div><p class="eyebrow">Popular this week</p><h2 class="section-title">Featured Products</h2></div><span class="section-hint">Fresh picks for your home</span></div>
+      <div class="product-container" id="product-container"></div>
+       <section class="promo-section">
+        <div class="promo-card promo-1">
+            <div class="promo-text">
+                <span class="promo-tag">Monthly Deal</span>
+                <h3>Monthly Rashan Bundles</h3>
+                <p>Atta, rice, oil & tea together at a special bundle price.</p>
+                <button class="promo-btn" data-promotion-id="102" type="button">Add Bundle - Rs. 1,899 <i class="fa-solid fa-basket-shopping"></i></button>
+            </div>
+        </div>
+         <div class="promo-card promo-2">
+            <div class="promo-text">
+                <span class="promo-tag">Buy 1 Get 1 Free</span>
+                <h3>Tapal Danedar Tea</h3>
+                <p>Buy one 900g pack and get another pack absolutely free.</p>
+                <button class="promo-btn" data-promotion-id="101" type="button">Claim Offer - Rs. 700 <i class="fa-solid fa-gift"></i></button>
+            </div>
+        </div>
+       </section>
+
+    </section>
+    <section class="trust-bar"><div><i class="fa-solid fa-truck-fast"></i><span><strong>Quick delivery</strong><small>30-45 minutes in Karachi</small></span></div><div><i class="fa-solid fa-circle-check"></i><span><strong>Genuine products</strong><small>Trusted everyday brands</small></span></div><div><i class="fa-solid fa-headset"></i><span><strong>Here to help</strong><small>Call 0349-5809136</small></span></div><div><i class="fa-solid fa-lock"></i><span><strong>Safe checkout</strong><small>COD, EasyPaisa & JazzCash</small></span></div></section>
+            <!-- FEATURE SECTION -->
+    <section class="features-section">
+        <div class="featured-card">
+            <i class="fa-solid fa-leaf feature-icon"></i>
+            <h3>Fast Delivery</h3>
+            <p>30-45 mins in Karachi</p>
+        </div>
+         <div class="featured-card">
+            <i class="fa-solid fa-truck-fast feature-icon"></i>
+            <h3>100% Fresh</h3>
+            <p>Organic & Quality Items</p>
+        </div>
+         <div class="featured-card">
+            <i class="fa-solid fa-truck-fast feature-icon"></i>
+            <h3>Cash on Delivery</h3>
+            <p>Pay When You Receive</p>
+        </div>
+    </section>
+    <section class="reviews-section">
+  <div class="reviews-title">
+    <h2>What Our Customers Say</h2>
+    <p>Real reviews from happy shoppers in Karachi</p>
+  </div>
+
+  <div class="reviews-container">
+    <!-- Review 1 -->
+    <div class="review-card">
+      <div class="stars">⭐⭐⭐⭐⭐</div>
+      <p class="review-text">"Bahut zabardast service hai! Monthly ration bundle order kiya tha, delivery time par mili aur products ki quality original thi."</p>
+      <div class="user-info">
+        <h4>Ahmed Raza</h4>
+        <span>Gulshan-e-Iqbal, Karachi</span>
+      </div>
+    </div>
+
+    <!-- Review 2 -->
+    <div class="review-card">
+      <div class="stars">⭐⭐⭐⭐⭐</div>
+      <p class="review-text">"Cash on delivery ki waja se tension nahi rehti. Rates bazaar se Behtar hain aur Tapal tea ka bundle discount kafi acha mila."</p>
+      <div class="user-info">
+        <h4>Sara Khan</h4>
+        <span>DHA Phase 6, Karachi</span>
+      </div>
+    </div>
+
+    <!-- Review 3 -->
+    <div class="review-card">
+      <div class="stars">⭐⭐⭐⭐⭐</div>
+      <p class="review-text">"Packing boht safe thi, oil ke cartons bilkul perfect condition mein pohnche. Ab har mahine yahin se grocery mangwayen ge."</p>
+      <div class="user-info">
+        <h4>Usman Ali</h4>
+        <span>Johar Town, Karachi</span>
+      </div>
+    </div>
+  </div>
+</section>
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-col">
+               <h3>Karachi Mart</h3>
+               <p>Achi Quality,Bahetreen Daam.</p>
+            </div>
+            <div class="footer-col">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="#categories">Categories</a></li>
+                    <li><a href="#featured">Featured</a></li>
+                </ul>
+            </div>
+             <div class="footer-col">
+                <h3>Contact Us</h3>
+                <p><i class="fa-solid fa-location-dot">Karachi</i></p>
+                <p><i class="fa-solid fa-phone">0349-5809136</i></p>
+            </div>
+        </div>
+         <div class="footer-bottom">
+                <p>&copy; 2026 Karachi Mart</p>
+            </div>
+    </footer>
+    <script src="firebase-config.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+    <script src="firebase-init.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

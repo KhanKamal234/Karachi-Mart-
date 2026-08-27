@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Billing - Karachi Mart</title><link rel="stylesheet" href="style.css"></head>
+<body class="checkout-body">
+	<header class="navbar">
+		<a class="logo" href="index.html"><h2>Karachi <span>Mart</span></h2></a>
+		<a class="back-link" href="cart.html"><i class="fa-solid fa-arrow-left"></i> Back to cart</a>
+	</header>
+	<main class="billing-page">
+		<div class="page-heading">
+			<p class="eyebrow">Secure checkout</p>
+			<h1>Billing details</h1>
+			<p>Enter delivery details for your Karachi order.</p>
+		</div>
+		<form id="billing-form" class="billing-form">
+			<div class="billing-fields">
+				<label>
+					Full name
+					<input id="billing-name" required type="text" placeholder="Your full name" autocomplete="name">
+				</label>
+				<label>
+					Phone number
+					<input id="billing-phone" required type="tel" placeholder="03XX-XXXXXXX" autocomplete="tel">
+				</label>
+				<label>
+					Area
+					<select id="billing-area" required autocomplete="address-level2">
+						<option value="">Select area</option>
+						<option>Gulistan-e-Johar</option>
+						<option>Gulshan-e-Iqbal</option>
+						<option>Malir</option>
+						<option>North Nazimabad</option>
+						<option>DHA Karachi</option>
+					</select>
+				</label>
+				<label>
+					Complete address
+					<textarea id="billing-address" required rows="3" placeholder="House, street and landmark" autocomplete="street-address"></textarea>
+				</label>
+			</div>
+			<label class="save-address"><input id="save-address" type="checkbox"> Save this address for my next order</label>
+			<fieldset>
+				<legend>Payment method</legend>
+				<label class="payment-option"><input type="radio" name="payment" value="Cash on Delivery" checked> Cash on Delivery</label>
+				<label class="payment-option"><input type="radio" name="payment" value="Bank Transfer"> Bank Transfer</label>
+				<label class="payment-option"><input type="radio" name="payment" value="EasyPaisa"> EasyPaisa</label>
+				<label class="payment-option"><input type="radio" name="payment" value="JazzCash"> JazzCash</label>
+				<div id="mobile-payment-details" class="mobile-payment-details" hidden><strong>0349-5809136</strong><span>Send payment to this number and keep your transaction ID.</span></div>
+				<p class="payment-note">For EasyPaisa and JazzCash, the account number is the same.</p>
+			</fieldset>
+			<button class="checkout-btn" type="submit">Place order <i class="fa-solid fa-check"></i></button>
+			<p id="order-message" class="order-message"></p>
+		</form>
+	</main>
+	<script src="app.js"></script>
+	<script src="firebase-config.js"></script>
+	<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+	<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+	<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+	<script src="firebase-init.js"></script>
+	<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+	<script src="email-config.js"></script>
+	<script src="checkout.js"></script>
+</body>
+</html>

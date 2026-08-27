@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login-Karachi Mart</title>
+    <link rel="stylesheet" href="login.css">
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-box">
+            <div class="login-header">
+                <h2>Karachi <span> Mart</span></h2>
+                <p>welcome back! please login to your account</p>
+            </div>
+          
+    <form class="login-form">
+        <div class="form-group">
+            <label for="email">Email address</label>
+            <input type="email" id="email" placeholder="Enter your email" autocomplete="email" required>
+            <small id="email-error"></small>
+        </div>
+        <div class="form-group">
+            <label for="Password">Password</label>
+            <input type="password" id="password" placeholder="Enter Your Password" autocomplete="current-password" required>
+            <small id="password-error"></small>
+        </div>
+        <div class="form-actions">
+            <label class="remember-me">
+                <input type="checkbox">Remember me
+            </label>
+            <button type="button" class="forgot-pass" id="forgot-password">Forgot Password?</button>
+        </div>
+        <button type="submit" class="login-btn">Login</button>
+    </form>
+    <div class="login-footer">
+        <p>Don't have an account? <a href="signup.html">Sign Up</a></p>
+    </div>
+    </div>
+  </div>
+  
+    <script src="firebase-config.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+    <script src="firebase-init.js"></script>
+    <script src="login.js"></script> 
+</body>
+</html>
